@@ -25,7 +25,6 @@ DEFAULT_ENV: Dict[str, str] = {
     "trackerslist1": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt",
     "trackerslist2": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt",
     "applications1": f"{META_GEOSITE_BASE}/category-android-app-download.list",
-    "applications2": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt",
     "apple_cn": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/apple.china.conf",
     "google_cn": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/google.china.conf",
     "games_cn1": f"{META_GEOSITE_BASE}/steam@cn.list",
@@ -205,10 +204,9 @@ def filter_domain_against_suffixes(others: Iterable[str], suffixes: Set[str]) ->
     1. DOMAIN（精准匹配：若自身或任何一级父域名已在 suffix_set 中，则判定冗余剔除）
     2. DOMAIN-KEYWORD（关键字匹配）
     3. DOMAIN-REGEX / REGEX（正则表达式匹配）
-    4. PROCESS-NAME（进程名匹配）
-    其它非域名类型（如 IP-CIDR 等）一律过滤去除。
+    其它非域名类型（如 PROCESS-NAME、IP-CIDR 等）一律过滤去除。
     """
-    ALLOWED_PREFIXES = {"DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX", "PROCESS-NAME"}
+    ALLOWED_PREFIXES = {"DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX"}
     kept_others: Set[str] = set()
 
     for line in others:
@@ -329,8 +327,8 @@ class ClashFilter(BaseFilter):
     """
     解析 Clash classical 规则文件（URL 或本地路径）
     提取 DOMAIN-SUFFIX,domain -> suffix
-    提取 DOMAIN, DOMAIN-KEYWORD, DOMAIN-REGEX, REGEX, PROCESS-NAME -> others
-    严格忽略 IP-CIDR 等非目标类型
+    提取 DOMAIN, DOMAIN-KEYWORD, DOMAIN-REGEX, REGEX -> others
+    严格忽略 PROCESS-NAME、IP-CIDR 等非目标类型
     """
     def __init__(self, sources: Union[str, List[str]],
                  extract_suffix: bool = True,
@@ -338,7 +336,7 @@ class ClashFilter(BaseFilter):
         self.sources = [sources] if isinstance(sources, str) else list(sources)
         self.extract_suffix = extract_suffix
         self.extract_other = extract_other
-        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX", "PROCESS-NAME")
+        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX")
 
     def extract(self, context: BuildContext) -> Tuple[Set[str], Set[str]]:
         suffixes: Set[str] = set()
@@ -370,11 +368,11 @@ class ClashYamlFilter(BaseFilter):
     """
     解析 Clash Provider YAML 列表（如 AI Suite.yaml 或 applications2 列表）
     提取 - DOMAIN-SUFFIX,domain -> suffix
-    提取 - DOMAIN,xxx / - DOMAIN-KEYWORD,xxx / - REGEX,xxx / - PROCESS-NAME,xxx -> others
+    提取 - DOMAIN,xxx / - DOMAIN-KEYWORD,xxx / - REGEX,xxx -> others
     """
     def __init__(self, source: str):
         self.source = source
-        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX", "PROCESS-NAME")
+        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX")
 
     def extract(self, context: BuildContext) -> Tuple[Set[str], Set[str]]:
         suffixes: Set[str] = set()
@@ -826,7 +824,6 @@ def get_default_registry() -> RuleRegistry:
     reg.register(
         RoutingRule("applications")
         .add_filter(MetaGeositeFilter("applications1"))
-        .add_filter(ClashYamlFilter("applications2"))
     )
 
     # 7. microsoft-cn
