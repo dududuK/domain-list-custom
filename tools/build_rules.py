@@ -15,47 +15,49 @@ import urllib.request
 from abc import ABC, abstractmethod
 from typing import Dict, Iterable, List, Optional, Set, Tuple, Union
 
+META_GEOSITE_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite"
+
 DEFAULT_ENV: Dict[str, str] = {
     "fakeip_filter": "https://raw.githubusercontent.com/DustinWin/ShellCrash/dev/public/fake_ip_filter.list",
-    "private": "https://magicrule.pages.dev/data/_shared/artifacts/Lan_rules_a7096f98ad43c9dc.list",
+    "private": f"{META_GEOSITE_BASE}/private.list",
     "ads": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-clash.yaml",
     "ads1": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml",
     "trackerslist1": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt",
     "trackerslist2": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt",
-    "applications1": "https://magicrule.pages.dev/data/_shared/artifacts/Download_rules_45c9b3c4889075b6.list",
+    "applications1": f"{META_GEOSITE_BASE}/category-android-app-download.list",
     "applications2": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt",
     "apple_cn": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/apple.china.conf",
     "google_cn": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/google.china.conf",
-    "games_cn1": "https://magicrule.pages.dev/data/_shared/artifacts/SteamCN_rules_f86755549ad8ec69.list",
-    "games_cn2": "https://magicrule.pages.dev/data/_shared/artifacts/ChinaGame_rules_f2b2794467b8111e.list",
-    "netflix": "https://magicrule.pages.dev/data/_shared/artifacts/Netflix_rules_56d52a775e1c2240.list",
-    "disney": "https://magicrule.pages.dev/data/_shared/artifacts/Disney_rules_2b565301c4989fb0.list",
-    "max": "https://magicrule.pages.dev/data/_shared/artifacts/HBO_rules_969e49342837689c.list",
-    "primevideo": "https://magicrule.pages.dev/data/_shared/artifacts/PrimeVideo_rules_79865b76ba7e24aa.list",
-    "appletv": "https://magicrule.pages.dev/data/_shared/artifacts/AppleTV_rules_f9dcb0d2f34bf797.list",
-    "youtube": "https://magicrule.pages.dev/data/_shared/artifacts/YouTube_rules_329ca26de78c21fe.list",
-    "tiktok": "https://magicrule.pages.dev/data/_shared/artifacts/TikTok_rules_f1418ba5f368c034.list",
-    "bilibili": "https://magicrule.pages.dev/data/_shared/artifacts/BiliBili_rules_2465ea6448cc4fe0.list",
-    "spotify": "https://magicrule.pages.dev/data/_shared/artifacts/Spotify_rules_f68f1309f01d1ad3.list",
-    "media": "https://magicrule.pages.dev/data/_shared/artifacts/GlobalMedia_rules_cbbbcb6dca56af83.list",
-    "games1": "https://magicrule.pages.dev/data/_shared/artifacts/GlobalGame_rules_d8c6da812d5e7f0b.list",
-    "games2": "https://magicrule.pages.dev/data/_shared/artifacts/GameDownload_rules_99528f2898a794ff.list",
+    "games_cn1": f"{META_GEOSITE_BASE}/steam@cn.list",
+    "games_cn2": f"{META_GEOSITE_BASE}/category-games-cn.list",
+    "netflix": f"{META_GEOSITE_BASE}/netflix.list",
+    "disney": f"{META_GEOSITE_BASE}/disney.list",
+    "max": f"{META_GEOSITE_BASE}/hbo.list",
+    "primevideo": f"{META_GEOSITE_BASE}/primevideo.list",
+    "appletv": f"{META_GEOSITE_BASE}/apple-tvplus.list",
+    "youtube": f"{META_GEOSITE_BASE}/youtube.list",
+    "tiktok": f"{META_GEOSITE_BASE}/tiktok.list",
+    "bilibili": f"{META_GEOSITE_BASE}/bilibili.list",
+    "spotify": f"{META_GEOSITE_BASE}/spotify.list",
+    "media": f"{META_GEOSITE_BASE}/category-media.list",
+    "games1": f"{META_GEOSITE_BASE}/category-games.list",
+    "games2": f"{META_GEOSITE_BASE}/category-game-platforms-download.list",
     "ai": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list",
-    "ai1": "https://magicrule.pages.dev/data/_shared/artifacts/Gemini_rules_8da136e527c6fa11.list",
-    "ai2": "https://magicrule.pages.dev/data/_shared/artifacts/Copilot_rules_a253cdc8a666e0cb.list",
-    "ai3": "https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_rules_f362ba1006ae0e0c.list",
-    "ai4": "https://magicrule.pages.dev/data/_shared/artifacts/Grok_rules_1686b96ebfe522d0.list",
+    "ai1": f"{META_GEOSITE_BASE}/google-gemini.list",
+    "ai2": f"{META_GEOSITE_BASE}/github-copilot.list",
+    "ai3": f"{META_GEOSITE_BASE}/openai.list",
+    "ai4": f"{META_GEOSITE_BASE}/xai.list",
     "ai5": "https://raw.githubusercontent.com/dler-io/Rules/refs/heads/main/Clash/Provider/AI%20Suite.yaml",
-    "ai6": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ai-chat-!cn.list",
+    "ai6": f"{META_GEOSITE_BASE}/category-ai-chat-!cn.list",
     "ai7": "https://raw.githubusercontent.com/shangrenxi/Rules/refs/heads/master/rules/AI.list",
-    "networktest": "https://magicrule.pages.dev/data/_shared/artifacts/Speedtest_rules_6431e293aaca07be.list",
-    "proxy": "https://magicrule.pages.dev/data/_shared/artifacts/Global_rules_b5f3bb33d8a4698a.list",
+    "networktest": f"{META_GEOSITE_BASE}/category-speedtest.list",
+    "proxy": f"{META_GEOSITE_BASE}/geolocation-!cn.list",
     "proxylite1": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ProxyGFWlist.list",
     "proxylite2": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ProxyMedia.list",
     "proxylite3": "https://raw.githubusercontent.com/Na5h1ra/ru1es/refs/heads/main/Clash/Ruleset/Outside.list",
     "proxylite4": "https://raw.githubusercontent.com/Na5h1ra/ru1es/refs/heads/main/Clash/Ruleset/OutsideMedia.list",
     "proxylite5": "https://raw.githubusercontent.com/Na5h1ra/ru1es/refs/heads/main/Clash/Ruleset/P0rn.list",
-    "cn1": "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list",
+    "cn1": f"{META_GEOSITE_BASE}/geolocation-cn.list",
     "cn2": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
 }
 
@@ -203,9 +205,10 @@ def filter_domain_against_suffixes(others: Iterable[str], suffixes: Set[str]) ->
     1. DOMAIN（精准匹配：若自身或任何一级父域名已在 suffix_set 中，则判定冗余剔除）
     2. DOMAIN-KEYWORD（关键字匹配）
     3. DOMAIN-REGEX / REGEX（正则表达式匹配）
-    其它非域名类型（如 PROCESS-NAME、IP-CIDR 等）一律过滤去除。
+    4. PROCESS-NAME（进程名匹配）
+    其它非域名类型（如 IP-CIDR 等）一律过滤去除。
     """
-    ALLOWED_PREFIXES = {"DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX"}
+    ALLOWED_PREFIXES = {"DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX", "PROCESS-NAME"}
     kept_others: Set[str] = set()
 
     for line in others:
@@ -326,8 +329,8 @@ class ClashFilter(BaseFilter):
     """
     解析 Clash classical 规则文件（URL 或本地路径）
     提取 DOMAIN-SUFFIX,domain -> suffix
-    提取 DOMAIN, DOMAIN-KEYWORD, DOMAIN-REGEX, REGEX -> others
-    严格忽略 PROCESS-NAME、IP-CIDR 等非目标类型
+    提取 DOMAIN, DOMAIN-KEYWORD, DOMAIN-REGEX, REGEX, PROCESS-NAME -> others
+    严格忽略 IP-CIDR 等非目标类型
     """
     def __init__(self, sources: Union[str, List[str]],
                  extract_suffix: bool = True,
@@ -335,7 +338,7 @@ class ClashFilter(BaseFilter):
         self.sources = [sources] if isinstance(sources, str) else list(sources)
         self.extract_suffix = extract_suffix
         self.extract_other = extract_other
-        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX")
+        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX", "PROCESS-NAME")
 
     def extract(self, context: BuildContext) -> Tuple[Set[str], Set[str]]:
         suffixes: Set[str] = set()
@@ -367,11 +370,11 @@ class ClashYamlFilter(BaseFilter):
     """
     解析 Clash Provider YAML 列表（如 AI Suite.yaml 或 applications2 列表）
     提取 - DOMAIN-SUFFIX,domain -> suffix
-    提取 - DOMAIN,xxx / - DOMAIN-KEYWORD,xxx / - REGEX,xxx -> others
+    提取 - DOMAIN,xxx / - DOMAIN-KEYWORD,xxx / - REGEX,xxx / - PROCESS-NAME,xxx -> others
     """
     def __init__(self, source: str):
         self.source = source
-        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX")
+        self.allowed_types = ("DOMAIN", "DOMAIN-KEYWORD", "DOMAIN-REGEX", "REGEX", "PROCESS-NAME")
 
     def extract(self, context: BuildContext) -> Tuple[Set[str], Set[str]]:
         suffixes: Set[str] = set()
@@ -396,6 +399,45 @@ class ClashYamlFilter(BaseFilter):
                 suffixes.add(parts[1].lower())
             elif rule_type in self.allowed_types and len(parts) >= 2:
                 others.add(f"{rule_type},{parts[1]}")
+
+        return suffixes, others
+
+
+class MetaGeositeFilter(BaseFilter):
+    """
+    解析 MetaCubeX/meta-rules-dat 的 geosite 文本列表（geo/geosite/*.list）
+    格式：`+.domain` / `*.domain` -> suffix；纯域名 -> DOMAIN,domain
+    兼容 domain:/full:/keyword:/regexp: 前缀写法
+    """
+    def __init__(self, sources: Union[str, List[str]]):
+        self.sources = [sources] if isinstance(sources, str) else list(sources)
+
+    def extract(self, context: BuildContext) -> Tuple[Set[str], Set[str]]:
+        suffixes: Set[str] = set()
+        others: Set[str] = set()
+
+        for src in self.sources:
+            content = fetch_content(src, context)
+            if not content:
+                continue
+            for line in content.splitlines():
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if line.startswith("+.") or line.startswith("*."):
+                    domain = line[2:].strip().lower()
+                    if domain:
+                        suffixes.add(domain)
+                elif line.startswith("domain:"):
+                    suffixes.add(line[7:].strip().lower())
+                elif line.startswith("full:"):
+                    others.add(f"DOMAIN,{line[5:].strip().lower()}")
+                elif line.startswith("keyword:"):
+                    others.add(f"DOMAIN-KEYWORD,{line[8:].strip().lower()}")
+                elif line.startswith("regexp:"):
+                    others.add(f"DOMAIN-REGEX,{line[7:].strip()}")
+                else:
+                    others.add(f"DOMAIN,{line.lower()}")
 
         return suffixes, others
 
@@ -727,7 +769,7 @@ def create_media_rule(name: str, community_file: str, env_var: str) -> RoutingRu
     """通用媒体分流规则构建函数"""
     return (RoutingRule(name)
             .add_filter(CommunityFilter(community_file))
-            .add_filter(ClashFilter(env_var)))
+            .add_filter(MetaGeositeFilter(env_var)))
 
 
 def get_default_registry() -> RuleRegistry:
@@ -756,7 +798,7 @@ def get_default_registry() -> RuleRegistry:
     reg.register(
         RoutingRule("private")
         .add_filter(CommunityFilter("private.txt"))
-        .add_filter(ClashFilter("private"))
+        .add_filter(MetaGeositeFilter("private"))
         .add_filter(StaticFilter(others=[
             "DOMAIN,board.zash.run.place",
             "DOMAIN,metacubex.github.io",
@@ -783,7 +825,7 @@ def get_default_registry() -> RuleRegistry:
     # 6. applications
     reg.register(
         RoutingRule("applications")
-        .add_filter(ClashFilter("applications1"))
+        .add_filter(MetaGeositeFilter("applications1"))
         .add_filter(ClashYamlFilter("applications2"))
     )
 
@@ -813,7 +855,7 @@ def get_default_registry() -> RuleRegistry:
         .add_filter(CommunityFilter("category-game-accelerator-cn.txt"))
         .add_filter(CommunityFilter("category-game-platforms-download.txt", tag="cn"))
         .add_filter(CommunityFilter("category-games-cn.txt"))
-        .add_filter(ClashFilter(["games_cn1", "games_cn2"]))
+        .add_filter(MetaGeositeFilter(["games_cn1", "games_cn2"]))
     )
 
     # 10.1 steam-cn（Steam 中国区 CDN/下载，取自 v2fly steam 的 @cn 属性）
@@ -833,7 +875,7 @@ def get_default_registry() -> RuleRegistry:
         RoutingRule("games")
         .add_filter(CommunityFilter("category-game-platforms-download.txt", tag="!cn"))
         .add_filter(CommunityFilter("category-games-!cn.txt", tag="!cn"))
-        .add_filter(ClashFilter(["games1", "games2"]))
+        .add_filter(MetaGeositeFilter(["games1", "games2"]))
         .exclude("games-cn")
     )
 
@@ -851,14 +893,15 @@ def get_default_registry() -> RuleRegistry:
     # 21. media
     reg.register(
         RoutingRule("media")
-        .add_filter(ClashFilter("media"))
+        .add_filter(MetaGeositeFilter("media"))
     )
 
     # 22. ai
     reg.register(
         RoutingRule("ai")
         .add_filter(CommunityFilter("category-ai-!cn.txt"))
-        .add_filter(ClashFilter(["ai", "ai1", "ai2", "ai3", "ai4", "ai7"]))
+        .add_filter(ClashFilter(["ai", "ai7"]))
+        .add_filter(MetaGeositeFilter(["ai1", "ai2", "ai3", "ai4"]))
         .add_filter(ClashYamlFilter("ai5"))
         .add_filter(AntiAdFilter("ai6"))
     )
@@ -867,7 +910,7 @@ def get_default_registry() -> RuleRegistry:
     reg.register(
         RoutingRule("networktest")
         .add_filter(CommunityFilter("category-speedtest.txt", extract_suffix=True, extract_full=True, extract_keyword=True))
-        .add_filter(ClashFilter("networktest"))
+        .add_filter(MetaGeositeFilter("networktest"))
         .add_filter(StaticFilter(others=[
             "DOMAIN-KEYWORD,ipv6-test",
             "DOMAIN-KEYWORD,ipv6test",
@@ -887,7 +930,7 @@ def get_default_registry() -> RuleRegistry:
         RoutingRule("proxy")
         .add_filter(GfwFilter("./tmp/temp-gfw.txt"))
         .add_filter(CommunityFilter("geolocation-!cn.txt"))
-        .add_filter(ClashFilter("proxy"))
+        .add_filter(MetaGeositeFilter("proxy"))
     )
 
     # 26. gfw
@@ -906,7 +949,7 @@ def get_default_registry() -> RuleRegistry:
     reg.register(
         RoutingRule("cn")
         .add_filter(CommunityFilter("cn.txt"))
-        .add_filter(ClashFilter("cn1"))
+        .add_filter(MetaGeositeFilter("cn1"))
         .add_filter(DnsmasqFilter("cn2", as_suffix=True))
     )
 
@@ -914,7 +957,7 @@ def get_default_registry() -> RuleRegistry:
     reg.register(
         RoutingRule("cn-lite")
         .add_filter(CommunityFilter("cn.txt"))
-        .add_filter(ClashFilter("cn1"))
+        .add_filter(MetaGeositeFilter("cn1"))
     )
 
     return reg
