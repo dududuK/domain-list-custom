@@ -63,7 +63,6 @@ DEFAULT_ENV: Dict[str, str] = {
     "github": f"{META_GEOSITE_BASE}/github.list",
     "microsoft": f"{META_GEOSITE_BASE}/microsoft.list",
     "apple": f"{META_GEOSITE_BASE}/apple.list",
-    "cloudflare": f"{META_GEOSITE_BASE}/cloudflare.list",
 }
 
 
@@ -963,7 +962,7 @@ def get_default_registry() -> RuleRegistry:
         .add_filter(MetaGeositeFilter("cn1"))
     )
 
-    # 30-35. 常用海外服务（供 Quantumult X 等客户端直接引用）
+    # 30-34. 常用海外服务（供 Quantumult X 等客户端直接引用）
     reg.register(
         RoutingRule("telegram")
         .add_filter(MetaGeositeFilter("telegram"))
@@ -987,11 +986,6 @@ def get_default_registry() -> RuleRegistry:
     reg.register(
         RoutingRule("apple")
         .add_filter(MetaGeositeFilter("apple"))
-    )
-
-    reg.register(
-        RoutingRule("cloudflare")
-        .add_filter(MetaGeositeFilter("cloudflare"))
     )
 
     return reg
