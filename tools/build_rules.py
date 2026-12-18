@@ -58,6 +58,12 @@ DEFAULT_ENV: Dict[str, str] = {
     "proxylite5": "https://raw.githubusercontent.com/Na5h1ra/ru1es/refs/heads/main/Clash/Ruleset/P0rn.list",
     "cn1": f"{META_GEOSITE_BASE}/geolocation-cn.list",
     "cn2": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf",
+    "telegram": f"{META_GEOSITE_BASE}/telegram.list",
+    "douyin": f"{META_GEOSITE_BASE}/douyin.list",
+    "github": f"{META_GEOSITE_BASE}/github.list",
+    "microsoft": f"{META_GEOSITE_BASE}/microsoft.list",
+    "apple": f"{META_GEOSITE_BASE}/apple.list",
+    "cloudflare": f"{META_GEOSITE_BASE}/cloudflare.list",
 }
 
 
@@ -955,6 +961,37 @@ def get_default_registry() -> RuleRegistry:
         RoutingRule("cn-lite")
         .add_filter(CommunityFilter("cn.txt"))
         .add_filter(MetaGeositeFilter("cn1"))
+    )
+
+    # 30-35. 常用海外服务（供 Quantumult X 等客户端直接引用）
+    reg.register(
+        RoutingRule("telegram")
+        .add_filter(MetaGeositeFilter("telegram"))
+    )
+
+    reg.register(
+        RoutingRule("douyin")
+        .add_filter(MetaGeositeFilter("douyin"))
+    )
+
+    reg.register(
+        RoutingRule("github")
+        .add_filter(MetaGeositeFilter("github"))
+    )
+
+    reg.register(
+        RoutingRule("microsoft")
+        .add_filter(MetaGeositeFilter("microsoft"))
+    )
+
+    reg.register(
+        RoutingRule("apple")
+        .add_filter(MetaGeositeFilter("apple"))
+    )
+
+    reg.register(
+        RoutingRule("cloudflare")
+        .add_filter(MetaGeositeFilter("cloudflare"))
     )
 
     return reg
